@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Game Application</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #1c9d19;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+    h1 {
+      color: #66fcf1;
+      margin-bottom: 20px;
+    }
+    .quiz-container {
+      background: #1f2833;
+      padding: 30px;
+      border-radius: 15px;
+      width: 350px;
+      box-shadow: 0 0 15px rgba(102, 252, 241, 0.3);
+    }
+    .question {
+      font-size: 1.2em;
+      margin-bottom: 15px;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    button {
+      background: #45a29e;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #66fcf1;
+      color: #0b0c10;
+    }
+    .result {
+      font-size: 1.2em;
+      color: #66fcf1;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Quiz Game Application</h1>
+  <div class="quiz-container" id="quiz">
+    <div id="question" class="question"></div>
+    <div class="options" id="options"></div>
+    <button id="nextBtn" onclick="nextQuestion()">Next</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "What does HTML stand for?",
+        options: [
+          "HyperText Markup Language",
+          "HighText Machine Language",
+          "HyperTool Multi Language",
+          "HyperTransfer Markup Logic"
+        ],
+        answer: 0
+      },
+      {
+        question: "Which programming language is used for styling web pages?",
+        options: ["HTML", "JQuery", "CSS", "XML"],
+        answer: 2
+      },
+      {
+        question: "Which of the following is a JavaScript framework?",
+        options: ["React", "Laravel", "Django", "Flask"],
+        answer: 0
+      },
+      {
+        question: "Which tag is used to display an image in HTML?",
+        options: ["<img>", "<src>", "<image>", "<pic>"],
+        answer: 0
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const resultEl = document.getElementById("result");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function loadQuestion() {
+      const current = quizData[currentQuestion];
+      questionEl.textContent = current.question;
+      optionsEl.innerHTML = "";
+      current.options.forEach((option, index) => {
+        const btn = document.createElement("button");
+        btn.textContent = option;
+        btn.onclick = () => selectAnswer(index);
+        optionsEl.appendChild(btn);
+      });
+      resultEl.textContent = "";
+    }
+
+    function selectAnswer(selected) {
+      const correct = quizData[currentQuestion].answer;
+      if (selected === correct) {
+        score++;
+        resultEl.textContent = "✅ Correct!";
+      } else {
+        resultEl.textContent = "❌ Wrong!";
+      }
+      Array.from(optionsEl.children).forEach(btn => btn.disabled = true);
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        loadQuestion();
+      } else {
+        showScore();
+      }
+    }
+
+    function showScore() {
+      quiz.innerHTML = `
+        <h2>Quiz Completed!</h2>
+        <p>You scored ${score} out of ${quizData.length} 🎉</p>
+        <button onclick="restartQuiz()">Restart Quiz</button>
+      `;
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      quiz.innerHTML = `
+        <div id="question" class="question"></div>
+        <div class="options" id="options"></div>
+        <button id="nextBtn" onclick="nextQuestion()">Next</button>
+        <div class="result" id="result"></div>
+      `;
+      document.getElementById("nextBtn").textContent = "Next";
+      loadQuestion();
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
